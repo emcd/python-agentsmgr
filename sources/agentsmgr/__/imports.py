@@ -28,4 +28,5 @@ import types
 
 import typing_extensions as typx
 # --- BEGIN: Injected by Copier ---
+import tyro
 # --- END: Injected by Copier ---
