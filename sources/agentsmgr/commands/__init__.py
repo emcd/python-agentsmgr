@@ -23,4 +23,3 @@
 
 from .detection import DetectCommand
 from .population import PopulateCommand
-from .validation import ValidateCommand
