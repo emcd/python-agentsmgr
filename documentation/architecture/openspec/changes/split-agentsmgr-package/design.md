@@ -73,7 +73,7 @@ The proposal commit sits on the scaffold root. After approval, the move stack is
 
 1. Graft (D1).
 2. Template adoption (D4).
-3. Keep-set adjustments: carve out antigravity tests 213-215 and 218-224, their decorators and helpers, trim documentation to the pages the build needs, update `sources/agentsmgr/README.md` and root `README.rst` for the new home, and add a Towncrier fragment.
+3. Keep-set adjustments: carve out antigravity tests 213-215 and 218-224, their decorators and helpers, trim documentation to the pages the build needs, update `sources/agentsmgr/README.md` and root `README.rst` for the new home, add a Towncrier fragment, and complete the vulture allowlist described in D4.
 4. Spec sync.
 
 Acceptance at the tip of the move stack:
@@ -123,6 +123,7 @@ Both exceptions are recorded here so that a future diff does not read as drift.
 - Render into a scratch directory and then sync into this repository, so that the rendered tree can be diffed file by file before anything is committed and no package file is overwritten in place.
 - The render also writes paths the package owns. Those are restored from the imported tip: `sources/agentsmgr/{__init__,__main__,cli,exceptions}.py`, `sources/agentsmgr/__/`, `tests/test_000_agentsmgr/{__,__init__,conftest,test_000_package,test_010_base}.py`, `README.rst`, `documentation/changelog.rst`, and `data/`.
 - The Python template's answers file `.auxiliary/configuration/copier-answers.yaml` coexists with the agents overlay answers `.auxiliary/configuration/copier-answers--agents.yaml`.
+- `.auxiliary/configuration/vulturefood.py` is rendered generically. The package's allowlist names that the render lacks (`GitSourceHandler`, `LocalSourceHandler`, `populate_instructions`) are appended outside the Copier-injected markers, as in `agents-common`; without them the vulture hook rejects the move.
 - Moving to the latest template ref is a separate `copier update` change.
 
 **Why the graft does not affect Copier.** A later `copier update` compares three trees: the template rendered at the recorded `_commit`, this repository's current index tree (`git write-tree`), and the template rendered at the new ref. It does not read this repository's commit history (Copier 9.19.1, `copier/_main.py`, `run_update` and `_apply_update`). The graft changes only the ancestry below the working tree, so it is invisible to that merge. A scratch probe on 2026-12-18 confirmed it: a destination whose history began with an imported root updated identically to a control destination without one.
