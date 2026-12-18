@@ -52,3 +52,9 @@ Priority: High
 - **WHEN** CLI commands execute
 - **THEN** complete within 30 seconds for typical project sizes
 - **AND** provide responsive user experience
+
+#### Scenario: Managed-path exclusion
+- **WHEN** the per-project populate command distributes artifacts into a project
+- **THEN** it records managed paths as individual-file entries in the project's `.git/info/exclude`
+- **AND** blanket directory ignores are not used
+- **AND** the entries cover the artifacts of the current distribution tree, the instruction files it copies, the project symlinks it configures (whether newly created or pre-existing), and its stable support-script paths, which stay listed when the script is deselected or absent upstream
