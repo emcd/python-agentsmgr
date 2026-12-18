@@ -9,7 +9,7 @@ build-backend = 'hatchling.build'
 
 [project]
 name = 'emcd-agents'
-description = 'Common collection of AI agents configuration and data.'
+description = 'Command-line tool for generating and populating AI coding agent configurations from structured sources.'
 dynamic = [ 'version' ]
 license = 'Apache-2.0'
 readme = { 'file' = 'README.rst', 'content-type' = 'text/x-rst' }
@@ -51,11 +51,11 @@ email = 'emcd@users.noreply.github.com'
 [project.scripts]
 agentsmgr = 'agentsmgr:main'
 [project.urls]
-'Homepage' = 'https://github.com/emcd/agents-common'
-'Documentation' = 'https://emcd.github.io/agents-common'
+'Homepage' = 'https://github.com/emcd/python-agentsmgr'
+'Documentation' = 'https://emcd.github.io/python-agentsmgr'
 'Download' = 'https://pypi.org/project/emcd-agents/#files'
-'Source Code' = 'https://github.com/emcd/agents-common'
-'Issue Tracker' = 'https://github.com/emcd/agents-common/issues'
+'Source Code' = 'https://github.com/emcd/python-agentsmgr'
+'Issue Tracker' = 'https://github.com/emcd/python-agentsmgr/issues'
 
 [tool.SELF]
 year-of-origin = 2025
@@ -63,10 +63,10 @@ year-of-origin = 2025
 # https://coverage.readthedocs.io/en/latest/config.html
 [tool.coverage.paths]
 gha-runners = [
-  '/home/runner/work/agents-common/agents-common/',
-  '/Users/runner/work/agents-common/agents-common/',
-  'C:\a\agents-common\agents-common\',
-  'D:\a\agents-common\agents-common\',
+  '/home/runner/work/python-agentsmgr/python-agentsmgr/',
+  '/Users/runner/work/python-agentsmgr/python-agentsmgr/',
+  'C:\a\python-agentsmgr\python-agentsmgr\',
+  'D:\a\python-agentsmgr\python-agentsmgr\',
 ]
 [tool.coverage.run]
 branch = true
@@ -110,7 +110,6 @@ description = ''' Development environment. '''
 builder = true
 dependencies = [
   'coverage[toml]',
-  'emcd-vibe-linter',
   'furo',
   'isort',
   'myst-parser',
@@ -376,7 +375,7 @@ showcontent = true
 
 [tool.vibelinter]
 context = 3
-exclude_paths = [ '.auxiliary/**', '.venv/**', 'components/**', 'distribution/**', 'tests/**',  ]
+exclude_paths = [ '.auxiliary/**', '.venv/**', 'tests/**',  ]
 
 [tool.vulture]
 paths = [ '.auxiliary/configuration/vulturefood.py', 'sources' ]

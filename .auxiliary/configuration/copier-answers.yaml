@@ -1,0 +1,27 @@
+# Changes here will be overwritten by Copier
+_commit: v1.63.7
+_src_path: gh:emcd/python-project-common
+author_email: emcd@users.noreply.github.com
+author_name: Eric McDonald
+description: Command-line tool for generating and populating AI coding agent configurations
+    from structured sources.
+development_status: 3 - Alpha
+distribution_name: emcd-agents
+enable_cli: true
+enable_executables: true
+enable_property_tests: false
+enable_publication: true
+enable_rust_extension: false
+gh_owner: emcd
+include_data_resources: true
+inject_exceptions: true
+inject_foundations: true
+package_name: agentsmgr
+project_name: python-agentsmgr
+python_version_min: '3.12'
+python_versions:
+- '3.12'
+- '3.13'
+- '3.14'
+- '3.15'
+year_of_origin: 2025
