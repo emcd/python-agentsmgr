@@ -1,18 +1,23 @@
 # agentsmgr
 
 CLI and library for generating and populating AI coder configurations from
-structured sources. Capability requirements live under
-`documentation/architecture/openspec/specs/` (OpenSpec); this README holds
-package layout and design rationale next to the code.
+structured sources. Capability requirements for the CLI live under
+`documentation/architecture/openspec/specs/` (OpenSpec); content and layout
+capabilities stay in `agents-common`. This README holds package layout and
+design rationale next to the code.
 
 ## Purpose
 
-agents-common combines:
+The `agentsmgr` package lives in `python-agentsmgr`. It pairs with
+`agents-common`, which holds:
 
-- **Copier** for minimal base coder settings and directory scaffolding
-  (`template/`).
-- **agentsmgr** for rendering `components/` → `distribution/` and populating
-  downstream projects or user homes from `distribution/`.
+- **Copier** templates for minimal base coder settings and directory
+  scaffolding (`template/`).
+- the content tiers that agentsmgr renders and distributes: `components/`
+  (source material) and `distribution/` (generated artifacts).
+
+agentsmgr renders `components/` → `distribution/` (`generate`) and populates
+downstream projects or user homes from `distribution/` (`populate`).
 
 That hybrid keeps base settings on the proven Copier path while agent commands,
 agents, skills, and instructions can iterate without full template releases.
@@ -26,10 +31,11 @@ Configuration is detected from Copier answers files, with defaults when answers
 are absent. Downstream populate records managed paths as file-level entries in
 `.git/info/exclude`.
 
-Content releases use lightweight `agents-*` git tags so consumers can pin or
-roll back configuration sets independently of package versioning. Notes for
-those cuts live in `documentation/configuration-changelog.rst` (not the
-package Towncrier changelog).
+The content tiers in `agents-common` are released on their own git tags, so
+consumers can pin or roll back configuration sets independently of package
+versioning. Notes for those cuts live in that repository's
+`documentation/configuration-changelog.rst` (not the package Towncrier
+changelog).
 
 ## Layout
 
@@ -63,7 +69,7 @@ sources/agentsmgr/
     └── local.py
 ```
 
-Repository content tiers (outside this package):
+Content tiers in `agents-common` (outside this package):
 
 ```
 components/             # Source material (configurations, contents, templates)

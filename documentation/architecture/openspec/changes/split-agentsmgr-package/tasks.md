@@ -13,10 +13,10 @@
 
 ## 3. Keep-Set Adjustments
 
-- [ ] 3.1 Remove antigravity tests 213-215 and 218-224, their decorators, and the helpers `_render_antigravity_mcp_config`, `_assert_no_env_block`, `_render_exclude_patterns`, and `_shim_path` from `tests/test_000_agentsmgr/test_210_antigravity.py`, keeping tests 210-212 and 216-217 and the imports they still use; record the sanctioned exception
-- [ ] 3.2 Trim documentation to the pages the docs build needs, and update `sources/agentsmgr/README.md` and root `README.rst` for the new home as the documentation-only exception to byte parity
-- [ ] 3.3 Add a Towncrier fragment describing the repository split
-- [ ] 3.4 Enumerate every call site of a helper that reads outside this repository and confirm that no retained test reaches outside it
+- [x] 3.1 Remove antigravity tests 213-215 and 218-224, their decorators, and the helpers `_render_antigravity_mcp_config`, `_assert_no_env_block`, `_render_exclude_patterns`, and `_shim_path` from `tests/test_000_agentsmgr/test_210_antigravity.py`, keeping tests 210-212 and 216-217 and the imports they still use; record the sanctioned exception
+- [x] 3.2 Trim documentation to the pages the docs build needs, and update `sources/agentsmgr/README.md` and root `README.rst` for the new home as the documentation-only exception to byte parity
+- [x] 3.3 Add a Towncrier fragment describing the repository split
+- [x] 3.4 Enumerate every call site of a helper that reads outside this repository and confirm that no retained test reaches outside it
 
 ## 4. Validation
 

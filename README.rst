@@ -28,17 +28,17 @@
    :alt: PyPI - Status
    :target: https://pypi.org/project/emcd-agents/
 
-.. image:: https://github.com/emcd/agents-common/actions/workflows/tester.yaml/badge.svg?branch=master&event=push
+.. image:: https://github.com/emcd/python-agentsmgr/actions/workflows/tester.yaml/badge.svg?branch=master&event=push
    :alt: Tests Status
-   :target: https://github.com/emcd/agents-common/actions/workflows/tester.yaml
+   :target: https://github.com/emcd/python-agentsmgr/actions/workflows/tester.yaml
 
-.. image:: https://emcd.github.io/agents-common/coverage.svg
+.. image:: https://emcd.github.io/python-agentsmgr/coverage.svg
    :alt: Code Coverage Percentage
-   :target: https://github.com/emcd/agents-common/actions/workflows/tester.yaml
+   :target: https://github.com/emcd/python-agentsmgr/actions/workflows/tester.yaml
 
-.. image:: https://img.shields.io/github/license/emcd/agents-common
+.. image:: https://img.shields.io/github/license/emcd/python-agentsmgr
    :alt: Project License
-   :target: https://github.com/emcd/agents-common/blob/master/LICENSE.txt
+   :target: https://github.com/emcd/python-agentsmgr/blob/master/LICENSE.txt
 
 .. image:: https://img.shields.io/pypi/pyversions/emcd-agents
    :alt: Python Versions
@@ -49,6 +49,10 @@
 configurations for AI development tools with hybrid distribution architecture.
 Enables rapid iteration on agent configurations while maintaining consistency
 across multiple projects through tag-based releases and dynamic content generation.
+
+The ``agentsmgr`` CLI lives in this repository. The Copier template and the
+managed distribution content live in `agents-common
+<https://github.com/emcd/agents-common>`_.
 
 Key Features ⭐
 ===============================================================================
@@ -85,7 +89,7 @@ Method: Download Standalone Executable
 -------------------------------------------------------------------------------
 
 Download the latest standalone executable for your platform from `GitHub
-Releases <https://github.com/emcd/agents-common/releases>`_. These
+Releases <https://github.com/emcd/python-agentsmgr/releases>`_. These
 executables have no dependencies and work out of the box.
 
 Method: Install Executable Script
@@ -175,9 +179,9 @@ Update base configuration templates:
 
     copier update --answers-file .auxiliary/configuration/copier-answers--agents.yaml
 
-Configuration and Copier template release notes (``agents-*`` tags) are in
-``documentation/configuration-changelog.rst``. Package (PyPI) notes remain in
-``documentation/changelog.rst``.
+Configuration and Copier template release notes are in the ``agents-common``
+repository (``documentation/configuration-changelog.rst``). Package (PyPI)
+notes are in ``documentation/changelog.rst``.
 
 Use Cases
 ===============================================================================
@@ -197,20 +201,20 @@ conduct
 for the project.
 
 Please file bug reports and feature requests in the `issue tracker
-<https://github.com/emcd/agents-common/issues>`_ or submit `pull
-requests <https://github.com/emcd/agents-common/pulls>`_ to
+<https://github.com/emcd/python-agentsmgr/issues>`_ or submit `pull
+requests <https://github.com/emcd/python-agentsmgr/pulls>`_ to
 improve the source code or documentation.
 
 For development guidance and standards, please see the `development guide
-<https://emcd.github.io/agents-common/stable/sphinx-html/contribution.html#development>`_.
+<https://emcd.github.io/python-agentsmgr/stable/sphinx-html/contribution.html#development>`_.
 
 
 Additional Indicia
 ===============================================================================
 
-.. image:: https://img.shields.io/github/last-commit/emcd/agents-common
+.. image:: https://img.shields.io/github/last-commit/emcd/python-agentsmgr
    :alt: GitHub last commit
-   :target: https://github.com/emcd/agents-common
+   :target: https://github.com/emcd/python-agentsmgr
 
 .. image:: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/copier-org/copier/master/img/badge/badge-grayscale-inverted-border-orange.json
    :alt: Copier
