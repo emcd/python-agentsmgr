@@ -23,6 +23,30 @@ Release Notes
 
 .. towncrier release notes start
 
+agentsmgr 1.0a22 (2026-12-26)
+=============================
+
+Notices
+-------
+
+- The ``agentsmgr`` package now lives in its own repository, ``python-agentsmgr``,
+  and is versioned and released independently of the ``agents-common`` Copier
+  template and distribution content. The PyPI distribution name ``emcd-agents``,
+  the import name ``agentsmgr``, and the ``agentsmgr`` console script are
+  unchanged. Source code and issues move to
+  https://github.com/emcd/python-agentsmgr, and standalone executables for new
+  releases are published there.
+
+
+Repairs
+-------
+
+- Fixed the releaser so manual dispatches from branches run the documenter
+  in non-production staging mode, unblocking TestPyPI rehearsals from
+  branches; tag refs, including manual tag dispatches, retain production
+  mode with strict doxite tag verification.
+
+
 agentsmgr 1.0a21 (2026-12-01)
 =============================
 

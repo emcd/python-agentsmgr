@@ -2,9 +2,15 @@
 # See https://pre-commit.com/hooks.html for more hooks
 
 default_install_hook_types: [ 'pre-commit', 'pre-push' ]
-exclude: ^\.auxiliary/pocs
+exclude: ^\.auxiliary/pocs?/
 
 repos:
+
+- repo: https://github.com/emcd/git-hooks-common
+  rev: v1.0.0
+  hooks:
+  - id: check-fixup-push
+    fail_fast: true
 
 - repo: https://github.com/pre-commit/pre-commit-hooks
   rev: v6.0.0
