@@ -3,7 +3,7 @@
 - [x] 1.1 Record the expected old refs with full SHAs (`master` at the scaffold root, the approved proposal commit on `split-agentsmgr-package`) and preserve them under `refs/heads/pre-graft/*`; confirm the pinned source SHA and that every keep-set path exists at it
 - [x] 1.2 In a disposable scratch clone, create an `import` branch at the full pinned SHA, filter it to the keep-set, fetch it, and confirm before any replay that `git ls-tree -r` of the keep-set paths at the fetched tip equals the same listing at the pinned SHA
 - [x] 1.3 Replay the scaffold and proposal commits onto the imported root; verify the scaffold replay by nonempty, line-for-line equality of `git diff-tree -r --raw --no-commit-id --root <old scaffold>` (root against the empty tree) and `git diff-tree -r --raw --no-commit-id <replayed scaffold>` (imported tip to replayed scaffold); record proposal patch equivalence with `git range-diff` from the scaffold root to the cleaned proposal against the replayed pair; repeat strict OpenSpec validation; record the exact imported and replayed SHAs
-- [ ] 1.4 Once the shared-ref state has been established with the operator (fresh `git ls-remote` receipts with exit status for every configured remote) and the replay report required by design D1 has been verified, replace local `master` with the replayed scaffold commit by compare-and-swap on the expected old ref
+- [x] 1.4 Once the shared-ref state has been established with the operator (fresh `git ls-remote` receipts with exit status for every configured remote) and the replay report required by design D1 has been verified, replace local `master` with the replayed scaffold commit by compare-and-swap on the expected old ref
 
 ## 2. Template Adoption
 
@@ -27,7 +27,7 @@
 
 ## 5. Notebook Migration
 
-- [ ] 5.1 Build the migration manifest from the `agents-common` notebook (old selector, kind, title, state, tags, body fingerprint) and create the append-only mapping note in this project's notebook
-- [ ] 5.2 Copy phase: for each item, append the `intent` entry, adopt an exact prior copy or create the destination, repair the body by fingerprint-guarded replace, read back all five migrated fields, and append the `copied` entry; delete nothing
-- [ ] 5.3 Write the index note in `agents-common`, marking any item left in `conflict`
-- [ ] 5.4 Guarded cleanup, only after lane quiescence is confirmed and separately authorized: compare all five migrated fields at both ends with the snapshot, delete the source only on a full match, and mark `deferred` on any mismatch or unreadable destination; then verify counts and spot-reads
+- [x] 5.1 Build the migration manifest from the `agents-common` notebook (old selector, kind, title, state, tags, body fingerprint) and create the append-only mapping note in this project's notebook
+- [x] 5.2 Copy phase: for each item, append the `intent` entry, adopt an exact prior copy or create the destination, repair the body by fingerprint-guarded replace, read back all five migrated fields, and append the `copied` entry; delete nothing
+- [x] 5.3 Write the index note in `agents-common`, marking any item left in `conflict`
+- [x] 5.4 Guarded cleanup, only after lane quiescence is confirmed and separately authorized: compare all five migrated fields at both ends with the snapshot, delete the source only on a full match, and mark `deferred` on any mismatch or unreadable destination; then verify counts and spot-reads
