@@ -144,13 +144,14 @@ Generate configurations from a git source:
 
 ::
 
-    agentsmgr populate --source=github:emcd/agents-common@agents-2
+    agentsmgr populate project github:emcd/agents-common@master#distribution
 
-Generate content for per-project mode:
+Generate content from a local agents-common checkout (per-project
+content lives under its distribution/ directory):
 
 ::
 
-    agentsmgr populate --mode=per-project --source=git:path/to/local/repo
+    agentsmgr populate project path/to/agents-common/distribution
 
 **Test Configuration Changes**:
 
@@ -158,7 +159,7 @@ Preview what would be generated without making changes:
 
 ::
 
-    agentsmgr populate --simulate --source=github:emcd/agents-common@agents-2
+    agentsmgr populate project --simulate github:emcd/agents-common@master#distribution
 
 Copier Template Integration
 -------------------------------------------------------------------------------
