@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier
-_commit: v1.65.0-9-g20b10e5
+_commit: v1.66.0
 _src_path: gh:emcd/python-project-common
 author_email: emcd@users.noreply.github.com
 author_name: Eric McDonald
@@ -20,6 +20,7 @@ gh_owner: emcd
 include_data_resources: true
 inject_exceptions: true
 inject_foundations: true
+mascot_glyph: 🤖
 operating_systems:
 - linux
 - macos
