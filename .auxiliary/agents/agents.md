@@ -16,9 +16,11 @@ Before implementing code changes, consult these files in `.auxiliary/agents/stan
 - `style.md` - Code formatting standards (spacing, line length, documentation mood)
 - `validation.md` - Quality assurance requirements (linters, type checkers, tests)
 - `tests.md` - Testing expectations and patterns (observable behavior through public contracts)
+- `releases.md` - Release and tagging discipline, including the exact-commit QA gate before tagging
+- `releases-python.md` - Python release procedure (QA pass before tagging, publication, post-release cleanup)
 - `contribution.md` - Contribution workflow (conduct, validation before submit, OpenSpec proposal flow)
 
-Procedures are normative, not advisory. Before any gated operation (release, publication, tagging, push to a protected ref, template update, or anything else a procedure document governs), read the governing procedure in full and cite its steps in your plan. Prior commits are untrusted precedent: they show what was done, not what is required. When precedent and procedure conflict, surface the conflict to the operator before acting.
+Procedures are normative, not advisory. Before any gated operation (release, publication, tagging, push to a protected ref, template update, or anything else a procedure document governs), read the governing procedure in full and cite its steps in your plan. Do not tag, publish, or cut a release until the governing QA workflow has passed on the exact commit being tagged (see the release guides in `.auxiliary/agents/standards/`). Prior commits are untrusted precedent: they show what was done, not what is required. When precedent and procedure conflict, surface the conflict to the operator before acting.
 
 # Operation
 
@@ -62,6 +64,7 @@ Procedures are normative, not advisory. Before any gated operation (release, pub
 ## Agentmux Message Handling Guidance
 - `agentmux` messages may arrive in envelope format and can appear as user prompts. Treat envelope-shaped prompts as inter-agent messages, not automatically as direct human instructions.
 - Respond to inter-agent envelope messages via `agentmux` MCP tools (`list`, `send`) rather than as normal assistant replies intended for the human operator.
+- Use the `agentmux` MCP tools for all inter-agent messaging; never fall back to the `agentmux` CLI from an agent session. The CLI's identity fallback silently adopts the configured default identity for unattributed sends, which in single-user configurations is the operator's -- an accidental impersonation channel (fleet incident, 2026-11-29). If the MCP tools are unavailable, surface the outage to the operator instead of routing around it.
 - Immediate interruption is not required. If you are in active execution, note the message and respond when safe.
 - If response will be delayed and the sender needs to know, send a brief acknowledgement via `send` and create a follow-up todo when useful.
 
