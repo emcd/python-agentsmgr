@@ -9,7 +9,14 @@
 
 🤖 **Command-line tool for generating and populating AI coding agent configurations from structured sources.**
 
-> TODO: Provide project description and key features.
+`agentsmgr` populates the configuration files that AI coding tools read — commands, agents, skills, and static resources, plus the symlinks that expose them — from version-controlled sources, into either a project checkout or per-user locations. The Copier template and distribution content it populates from live in [agents-common](https://github.com/emcd/agents-common).
+
+## Key Features ⭐
+
+- **One source, every machine** — generate the same agent setup from a versioned git or local source instead of copying configuration by hand.
+- **Preview before writing** — `--simulate` reports what would be generated and leaves the target unchanged.
+- **Project and per-user targets** — populate a single project or your per-user configuration, with symlinks and ignore entries managed for you.
+- **Several coding tools** — Claude, Opencode, and Codex configurations populated from the same source.
 
 ## Installation 📦
 
@@ -57,7 +64,29 @@ pip install emcd-agents
 
 ## Usage 💡
 
-> TODO: Provide usage examples and additional content.
+First apply the [agents-common](https://github.com/emcd/agents-common) Copier template to your project, then run `agentsmgr populate` from the configured project root. Populate a project from the agents-common distribution over git:
+
+```sh
+agentsmgr populate project github:emcd/agents-common@master#distribution
+```
+
+From a local agents-common checkout, point populate at its `distribution/` directory, where the per-project content lives:
+
+```sh
+agentsmgr populate project path/to/agents-common/distribution
+```
+
+Preview a population while leaving the target unchanged:
+
+```sh
+agentsmgr populate project --simulate github:emcd/agents-common@master#distribution
+```
+
+## Documentation 📚
+
+- [Published documentation](https://emcd.github.io/python-agentsmgr/)
+- [Changelog](https://github.com/emcd/python-agentsmgr/blob/master/documentation/changelog.rst)
+- [agents-common](https://github.com/emcd/agents-common) — Copier template and distribution content
 
 ## Contribution 🤝
 
